@@ -60,6 +60,18 @@ p { margin: 0 0 1em; }
 .what__list h3 { margin-bottom: 10px; }
 .what__list p { color: var(--muted); }
 
+/* Clients */
+.clients { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad) clamp(56px, 8vw, 110px); }
+.clients h2 { margin-bottom: 40px; }
+.clients__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.client__img { display: block; aspect-ratio: 4 / 3; border-radius: 24px; margin-bottom: 20px; }
+.client:last-child .client__img img { object-position: 50% 14%; }
+.client__img img { object-position: 50% 45%; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.client__img:hover img { transform: scale(1.04); }
+.client h3 { margin-bottom: 8px; }
+.client p { color: var(--muted); }
+.client .client__links { display: flex; flex-wrap: wrap; gap: 14px 28px; margin: 0; color: var(--charcoal); }
+
 /* Reviews marquee */
 .reviews { background: var(--charcoal); color: var(--offwhite); padding: clamp(56px, 8vw, 110px) 0; overflow: hidden; }
 .reviews__head { max-width: var(--max); margin: 0 auto 40px; padding: 0 var(--pad); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; }
@@ -126,6 +138,7 @@ p { margin: 0 0 1em; }
   .hero__img { aspect-ratio: 1; }
   .hero__img img { object-position: 50% 62%; }
   .what__list { grid-template-columns: 1fr; gap: 24px; }
+  .clients__list { grid-template-columns: 1fr; gap: 44px; }
 }
 @media (max-width: 480px) {
   .top { padding: 12px 16px; }
