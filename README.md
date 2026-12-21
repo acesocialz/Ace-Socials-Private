@@ -19,7 +19,7 @@ assets/work/<project>/   Project photos (resized to 1600px, metadata stripped)
 ```
 
 To add a project photo: drop it in `assets/work/<project>/` and add a `<figure class="item" data-cat="...">` to `work/index.html`.
-The home page reviews slider holds Steve's real review (Wind It Up) plus three samples; replace the text in the `.review` blocks (both copies) with real ones. Use `review--long` for longer reviews.
+The home page reviews slider holds real reviews from Steve (Wind It Up) and Maria (Maria Fenton Coaching) plus two samples; replace the text in the `.review` blocks (both copies) with real ones. Use `review--long` for longer reviews.
 
 ## Brand
 
