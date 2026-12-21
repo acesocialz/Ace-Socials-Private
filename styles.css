@@ -77,10 +77,13 @@ p { margin: 0 0 1em; }
 .reviews__head { max-width: var(--max); margin: 0 auto 40px; padding: 0 var(--pad); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; }
 .note { margin: 0; font-size: 0.85rem; color: var(--stone); }
 .marquee { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.marquee__track { display: flex; gap: 20px; width: max-content; animation: slide 45s linear infinite; }
+.marquee__track { display: flex; align-items: flex-start; gap: 20px; width: max-content; animation: slide 75s linear infinite; }
 .marquee:hover .marquee__track { animation-play-state: paused; }
 .review { margin: 0; width: min(380px, 78vw); flex: none; background: #2a2a2a; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
 .review p { margin: 0; font-size: 1.1rem; line-height: 1.5; }
+.review--long { width: min(680px, 84vw); gap: 14px; }
+.review--long footer { margin-top: 10px; }
+@media (max-width: 700px) { .review--long { padding: 24px; } .review--long p { font-size: 1rem; } }
 .review footer { font-size: 0.85rem; color: var(--stone); }
 .review footer::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--scarlet); margin-right: 10px; }
 @keyframes slide { to { transform: translateX(calc(-50% - 10px)); } }
