@@ -9,6 +9,9 @@ Landing page for AceSocialz, a UAE content studio for founders, executives and p
 ```
 index.html               Home: intro, what we do, reviews slider
 work/index.html          Projects gallery with filters
+work/wind-it-up-watches/  Wind It Up project page (video header, scrolling photo reel, testimonial)
+blog/index.html          Blog list
+blog/<post>/index.html   One folder per post
 work-with-us/index.html  Enquiry form (sends via Web3Forms to the email on the Web3Forms account)
 thanks/index.html        Shown after an enquiry is sent
 styles.css, script.js    Shared styles and the gallery filter
@@ -16,6 +19,7 @@ assets/work/<project>/   Project photos (resized to 1600px, metadata stripped)
 ```
 
 To add a project photo: drop it in `assets/work/<project>/` and add a `<figure class="item" data-cat="...">` to `work/index.html`.
+To add the Wind It Up testimonial: open `work/wind-it-up-watches/index.html`, find `TESTIMONIAL`, replace the text and remove `is-waiting`.
 The reviews on the home page are placeholders; replace the text in the `.review` blocks (both copies) with real ones.
 
 ## Brand

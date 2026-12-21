@@ -51,3 +51,66 @@ if (form) {
     }
   });
 }
+
+// Project page motion. Everything stays readable and scrollable without it.
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Pause button for the header film and the moving photo strip
+const motionBtn = document.querySelector('[data-motion]');
+if (motionBtn) {
+  const film = document.querySelector('.film__video');
+  const setMotion = (on) => {
+    if (on) film.play().catch(() => {}); else film.pause();
+    document.body.classList.toggle('motion-off', !on);
+    motionBtn.textContent = on ? 'Pause motion' : 'Play motion';
+  };
+  let on = !calm;
+  setMotion(on);
+  motionBtn.addEventListener('click', () => { on = !on; setMotion(on); });
+}
+
+// Photo reel: pins to the screen and moves sideways as the page scrolls
+const reel = document.querySelector('[data-reel]');
+if (reel && !calm) {
+  const track = reel.querySelector('.reel__track');
+  const bar = reel.querySelector('.reel__bar i');
+  const shots = [...reel.querySelectorAll('.reel__item')];
+  let travel = 0, spots = [], queued = false;
+  const draw = () => {
+    queued = false;
+    const p = Math.min(1, Math.max(0, -reel.getBoundingClientRect().top / (travel || 1)));
+    const x = p * travel;
+    track.style.transform = `translate3d(${-x}px, 0, 0)`;
+    bar.style.transform = `scaleX(${p})`;
+    shots.forEach((s, i) => {
+      const c = (spots[i] - x) / window.innerWidth - 0.5;
+      s.style.setProperty('--shift', Math.max(-1, Math.min(1, c)).toFixed(3));
+    });
+  };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+  const measure = () => {
+    travel = Math.max(0, track.scrollWidth - document.documentElement.clientWidth);
+    reel.style.height = `${reel.querySelector('.reel__stage').offsetHeight + travel}px`;
+    spots = shots.map((s) => s.offsetLeft + s.offsetWidth / 2);
+    draw();
+  };
+  reel.classList.add('is-pinned');
+  measure();
+  window.addEventListener('scroll', ask, { passive: true });
+  window.addEventListener('resize', measure);
+  window.addEventListener('load', measure);
+}
+
+// Photos rise into place the first time they are seen
+if (!calm && 'IntersectionObserver' in window) {
+  const seen = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.remove('is-below'); seen.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.set figure, .post__pair figure, .post__img').forEach((f) => {
+    f.classList.add('rise');
+    if (f.getBoundingClientRect().top > window.innerHeight) f.classList.add('is-below');
+    seen.observe(f);
+  });
+}
