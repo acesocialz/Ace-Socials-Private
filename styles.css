@@ -160,6 +160,17 @@ figure { margin: 0; }
 .feature h2 { font-size: clamp(1.8rem, 3.2vw, 2.8rem); margin-bottom: 16px; }
 .feature:hover .link { color: var(--scarlet); }
 
+/* Project card shown when its filter is picked */
+.feature--project { margin-bottom: 32px; padding: clamp(14px, 1.6vw, 20px); background: var(--charcoal); color: var(--offwhite); border-radius: 28px; animation: open .5s cubic-bezier(.2, .7, .2, 1); }
+.feature--project .frame { border-radius: 16px; }
+.feature--project > div { padding: clamp(6px, 2vw, 24px); }
+.feature--project .btn { margin-top: 10px; }
+.feature--project:hover .btn { background: var(--scarlet); color: #fff; }
+.item a { display: block; overflow: hidden; border-radius: 14px; }
+.item a img { transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.item a:hover img { transform: scale(1.03); }
+@keyframes open { from { opacity: 0; transform: translateY(-14px); } }
+
 /* Wind It Up project page */
 .film { position: relative; height: min(calc(100svh - 70px), 900px); min-height: 480px; background: var(--charcoal); color: var(--offwhite); display: flex; align-items: flex-end; overflow: hidden; }
 .film__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
@@ -280,5 +291,5 @@ figure { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .strip { overflow-x: auto; }
-  .strip__track { animation: none; }
+  .strip__track, .feature--project { animation: none; }
 }

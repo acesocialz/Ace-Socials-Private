@@ -5,6 +5,7 @@ filterBtns.forEach((btn) => {
   btn.addEventListener('click', () => {
     const f = btn.dataset.filter;
     filterBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn));
+    document.querySelectorAll('[data-project]').forEach((c) => { c.hidden = c.dataset.project !== f; });
     items.forEach((it) => { it.hidden = f !== 'all' && it.dataset.cat !== f; });
   });
 });
