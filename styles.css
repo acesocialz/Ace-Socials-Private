@@ -229,9 +229,9 @@ figure { margin: 0; }
 .quote { background: var(--stone); padding: clamp(64px, 9vw, 130px) max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 28px clamp(28px, 6vw, 96px); }
 .quote h2 { font-size: 1.4rem; letter-spacing: -0.02em; line-height: 1.3; }
 .quote blockquote { margin: 0; }
-.quote blockquote p { font: 700 clamp(1.7rem, 3.6vw, 3rem)/1.15 var(--head); letter-spacing: -0.03em; margin-bottom: 28px; text-wrap: balance; }
-.quote blockquote footer { font-weight: 600; }
-.quote.is-waiting blockquote p { color: #55554f; }
+.quote blockquote p { max-width: 62ch; font-size: 1.15rem; line-height: 1.6; margin-bottom: 1.1em; }
+.quote blockquote .quote__lead { max-width: none; font: 700 clamp(1.7rem, 3.6vw, 3rem)/1.15 var(--head); letter-spacing: -0.03em; margin-bottom: 28px; text-wrap: balance; text-indent: -0.42em; }
+.quote blockquote footer { font-weight: 700; margin-top: 28px; }
 
 .strip { padding: clamp(40px, 6vw, 80px) 0; overflow: hidden; }
 .strip__track { display: flex; width: max-content; animation: strip 70s linear infinite; }

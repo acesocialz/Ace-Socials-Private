@@ -19,7 +19,6 @@ assets/work/<project>/   Project photos (resized to 1600px, metadata stripped)
 ```
 
 To add a project photo: drop it in `assets/work/<project>/` and add a `<figure class="item" data-cat="...">` to `work/index.html`.
-To add the Wind It Up testimonial: open `work/wind-it-up-watches/index.html`, find `TESTIMONIAL`, replace the text and remove `is-waiting`.
 The reviews on the home page are placeholders; replace the text in the `.review` blocks (both copies) with real ones.
 
 ## Brand
