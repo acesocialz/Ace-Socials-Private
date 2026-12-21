@@ -45,6 +45,8 @@ if (form) {
       const out = await res.json().catch(() => ({}));
       if (!res.ok || out.success !== true) throw new Error(out.message || 'send failed');
       showSent();
+      // Count the enquiry in Google Analytics (no personal details are sent)
+      if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { form_name: 'enquiry' });
     } catch {
       fail();
     } finally {
