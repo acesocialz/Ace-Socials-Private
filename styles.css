@@ -76,7 +76,7 @@ p { margin: 0 0 1em; }
 .reviews { background: var(--charcoal); color: var(--offwhite); padding: clamp(56px, 8vw, 110px) 0; overflow: hidden; }
 .reviews__head { max-width: var(--max); margin: 0 auto 40px; padding: 0 var(--pad); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; }
 .marquee { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.marquee__track { display: flex; align-items: stretch; gap: 20px; width: max-content; animation: slide 90s linear infinite; }
+.marquee__track { display: flex; align-items: stretch; gap: 20px; width: max-content; animation: slide 117s linear infinite; }
 .marquee:hover .marquee__track { animation-play-state: paused; }
 .review { margin: 0; width: min(380px, 78vw); flex: none; background: #2a2a2a; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
 .review p { margin: 0; font-size: 1.1rem; line-height: 1.5; }

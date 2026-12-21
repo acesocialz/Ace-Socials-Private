@@ -19,7 +19,7 @@ assets/work/<project>/   Project photos (resized to 1600px, metadata stripped)
 ```
 
 To add a project photo: drop it in `assets/work/<project>/` and add a `<figure class="item" data-cat="...">` to `work/index.html`.
-The home page reviews slider holds real reviews from Steve (Wind It Up, split across two cards) and Maria (Maria Fenton Coaching). The set of cards appears four times so the loop has no gaps; the last three sets are `aria-hidden`. Add a new review to all four. Use `review--long` for longer reviews.
+The home page reviews slider holds real reviews from Steve (Wind It Up, split across two cards), Maria (Maria Fenton Coaching) and Jenny (Coffee Connect). The set of cards appears four times so the loop has no gaps; the last three sets are `aria-hidden`. Add a new review to all four. Use `review--long` for longer reviews.
 
 ## Brand
 
