@@ -178,6 +178,7 @@ figure { margin: 0; }
 .film__copy { position: relative; z-index: 1; width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--pad) clamp(36px, 5vw, 64px); }
 .film h1 { margin-bottom: 20px; }
 .film .lede { margin: 0; max-width: 42ch; }
+.film .btn { margin-top: 24px; }
 .motion { position: absolute; z-index: 2; top: 18px; right: var(--pad); min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: rgba(32, 32, 32, .72); color: var(--offwhite); font: 600 0.85rem var(--body); cursor: pointer; }
 .motion:hover { background: var(--charcoal); }
 
@@ -249,6 +250,26 @@ figure { margin: 0; }
 .rise.is-below .frame { clip-path: inset(18% 0 0 0 round 14px); opacity: 0; }
 .rise.is-below .frame img { transform: scale(1.12); }
 
+/* Consistency Challenge page */
+.film--photo .film__video { object-position: 50% 20%; animation: drift 14s cubic-bezier(.2, .6, .3, 1) both; }
+@keyframes drift { from { transform: scale(1.1); } }
+.set__trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+.set__trio .frame { aspect-ratio: 3 / 4; }
+.set__promo { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.set__promo .frame, .set__feed--tall .frame { aspect-ratio: 9 / 16; }
+.set__feed--tall figure:last-child img { object-position: 68% 50%; }
+
+/* Run: script.js plays the frames as the page scrolls. Without it, one still shows. */
+.run { background: var(--charcoal); color: var(--offwhite); }
+.run__stage { max-width: var(--max); margin: 0 auto; padding: clamp(40px, 6vw, 72px) var(--pad); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(24px, 6vw, 96px); align-items: center; }
+.run h2 { font-size: clamp(2.2rem, 6vw, 5rem); max-width: 9ch; }
+.run__frame { position: relative; height: min(78svh, 780px); aspect-ratio: 9 / 16; border-radius: 24px; overflow: hidden; background: #2a2a2a; }
+.run__frame img, .run__frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.run__frame canvas { opacity: 0; }
+.run.is-playing { height: 330svh; }
+.run.is-playing .run__stage { position: sticky; top: 0; height: 100svh; padding-block: 84px 20px; }
+.run.is-playing canvas { opacity: 1; }
+
 /* Blog post */
 .post { padding: clamp(48px, 7vw, 96px) var(--pad); }
 .post > * { max-width: 720px; margin-inline: auto; }
@@ -283,6 +304,13 @@ figure { margin: 0; }
   .set__people .tall { grid-column: span 2; grid-row: auto; }
   .set__people .tall .frame { aspect-ratio: 4 / 5; }
 }
+@media (max-width: 700px) {
+  .run__stage { grid-template-columns: 1fr; gap: 18px; justify-items: center; align-content: center; }
+  .run h2 { justify-self: start; max-width: none; font-size: 1.9rem; }
+  .run__frame { height: min(66svh, 640px); max-width: 100%; }
+  .set__trio, .set__promo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+  .set__trio figure:nth-child(2) { order: 3; grid-column: span 2; }
+}
 @media (max-width: 400px) {
   .top nav { gap: 11px; }
   .top { gap: 10px; }
@@ -291,5 +319,5 @@ figure { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .strip { overflow-x: auto; }
-  .strip__track, .feature--project { animation: none; }
+  .strip__track, .feature--project, .film--photo .film__video { animation: none; }
 }

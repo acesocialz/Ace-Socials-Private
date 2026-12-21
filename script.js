@@ -102,6 +102,33 @@ if (reel && !calm) {
   window.addEventListener('load', measure);
 }
 
+// Running sequence: a burst of photos played forwards and back by scrolling
+const run = document.querySelector('[data-run]');
+if (run && !calm) {
+  const total = Number(run.dataset.frames);
+  const ctx = run.querySelector('canvas').getContext('2d');
+  const frames = [];
+  let shown = -1;
+  const paint = () => {
+    const box = run.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -box.top / (box.height - window.innerHeight || 1)));
+    let n = Math.round(p * (total - 1));
+    while (n >= 0 && !(frames[n] && frames[n].complete && frames[n].naturalWidth)) n -= 1;
+    if (n >= 0 && n !== shown) { shown = n; ctx.drawImage(frames[n], 0, 0, 720, 1280); }
+  };
+  const load = () => {
+    for (let i = 0; i < total; i += 1) {
+      const im = new Image();
+      im.onload = () => { paint(); };
+      im.src = `${run.dataset.run}${String(i).padStart(2, '0')}.webp`;
+      frames.push(im);
+    }
+  };
+  run.classList.add('is-playing');
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '1500px' }).observe(run);
+  window.addEventListener('scroll', () => requestAnimationFrame(paint), { passive: true });
+}
+
 // Photos rise into place the first time they are seen
 if (!calm && 'IntersectionObserver' in window) {
   const seen = new IntersectionObserver((entries) => {
