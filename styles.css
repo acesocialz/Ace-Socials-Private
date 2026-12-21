@@ -110,6 +110,8 @@ p { margin: 0 0 1em; }
 .empty { aspect-ratio: 4 / 5; background: var(--stone); display: grid; place-items: center; color: var(--muted); font-weight: 600; font-size: 0.9rem; }
 .item figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 10px 2px 0; font-size: 0.9rem; }
 .item figcaption span { color: var(--muted); }
+.item.clip .frame { border-radius: 14px; }
+.item.clip figcaption { padding-top: 10px; font-weight: 400; font-size: 0.9rem; line-height: inherit; }
 
 /* Enquiry form */
 .enquiry { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
