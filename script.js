@@ -129,6 +129,39 @@ if (run && !calm) {
   window.addEventListener('scroll', () => requestAnimationFrame(paint), { passive: true });
 }
 
+// Video clips: one big play button, native controls once playing, one clip at a time
+const clips = [...document.querySelectorAll('.clip')];
+clips.forEach((clip) => {
+  const video = clip.querySelector('video');
+  const play = clip.querySelector('.clip__play');
+  video.controls = false;
+  play.hidden = false;
+  play.addEventListener('click', () => { video.play().catch(() => {}); });
+  video.addEventListener('play', () => {
+    play.hidden = true;
+    video.controls = true;
+    clips.forEach((c) => { const v = c.querySelector('video'); if (v !== video) v.pause(); });
+  });
+  video.addEventListener('ended', () => { video.controls = false; play.hidden = false; video.load(); });
+});
+
+// Carousel slides: arrows move the native scroller
+document.querySelectorAll('[data-slides]').forEach((box) => {
+  const track = box.querySelector('.slides__track');
+  const [prev, next] = box.querySelectorAll('[data-step]');
+  const sync = () => {
+    prev.disabled = track.scrollLeft < 4;
+    next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 4;
+  };
+  [prev, next].forEach((b) => b.addEventListener('click', () => {
+    const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+    track.scrollBy({ left: Number(b.dataset.step) * step, behavior: calm ? 'auto' : 'smooth' });
+  }));
+  track.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
+});
+
 // Photos rise into place the first time they are seen
 if (!calm && 'IntersectionObserver' in window) {
   const seen = new IntersectionObserver((entries) => {
@@ -136,7 +169,7 @@ if (!calm && 'IntersectionObserver' in window) {
       if (e.isIntersecting) { e.target.classList.remove('is-below'); seen.unobserve(e.target); }
     });
   }, { threshold: 0.12 });
-  document.querySelectorAll('.set figure, .post__pair figure, .post__img').forEach((f) => {
+  document.querySelectorAll('.set figure:not(.clip), .post__pair figure, .post__img').forEach((f) => {
     f.classList.add('rise');
     if (f.getBoundingClientRect().top > window.innerHeight) f.classList.add('is-below');
     seen.observe(f);
