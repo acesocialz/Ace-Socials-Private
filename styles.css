@@ -136,6 +136,8 @@ p { margin: 0 0 1em; }
 .foot a { text-decoration: none; }
 .foot a:hover { color: var(--offwhite); }
 .foot .mark { color: var(--offwhite); }
+.foot__contact { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.foot__contact span { font-weight: 700; color: var(--offwhite); margin-right: 6px; }
 
 /* Responsive */
 @media (max-width: 860px) {
