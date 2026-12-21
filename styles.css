@@ -365,3 +365,10 @@ figure { margin: 0; }
   .strip { overflow-x: auto; }
   .strip__track, .feature--project, .film--photo .film__video { animation: none; }
 }
+
+/* Calls to action between sections */
+.film .actions { margin-top: 24px; }
+.film .actions .btn { margin-top: 0; }
+.quote__cta { grid-column: -2 / -1; justify-self: start; }
+.nudge { margin: 2em 0; padding: 24px; border-radius: 20px; background: var(--stone); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
+.nudge p { margin: 0; font-weight: 700; }
