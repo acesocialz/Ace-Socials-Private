@@ -26,6 +26,9 @@ if (form) {
     status.classList.add('is-error');
     btn.disabled = false; btn.textContent = 'Send enquiry';
   };
+  // Links like work-with-me/?for=shoot arrive with that choice already picked
+  const wanted = new URLSearchParams(window.location.search).get('for');
+  form.querySelectorAll('[data-for]').forEach((r) => { if (r.dataset.for === wanted) r.checked = true; });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (form.botcheck.checked) { showSent(); return; } // spam bot ticked the hidden box
